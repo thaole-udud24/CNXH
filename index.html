@@ -52,6 +52,13 @@
   /* Main */
   main { max-width: 940px; margin: 0 auto; padding: 18px 16px 72px; }
   .hidden { display: none !important; }
+  #theory-tab-panel, #quiz-tab-panel {
+    animation: tabFadeIn .22s ease;
+  }
+  @keyframes tabFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
   /* Quiz Toolbar */
   .quiz-toolbar {
@@ -273,8 +280,8 @@ mark.hl { background: #fef08a; color: #0f172a; padding:0 2px; border-radius:2px;
       <button id="themeBtn" class="icon-btn" title="Đổi giao diện Sáng/Tối">☀ / ☾</button>
     </div>
     <nav class="nav-tabs" id="mainNav">
-      <button type="button" class="nav-tab" data-tab="theory">Lý thuyết &amp; Trọng tâm</button>
-      <button type="button" class="nav-tab active" data-tab="chapters">Ôn tập 7 chương (533)</button>
+      <button type="button" class="nav-tab active" data-tab="theory">Lý thuyết &amp; Trọng tâm</button>
+      <button type="button" class="nav-tab" data-tab="chapters">Ôn tập 7 chương (533)</button>
       <button type="button" class="nav-tab" data-tab="exams">Đề tổng hợp · 5 đề (300)</button>
       <button type="button" class="nav-tab" data-tab="topics">Chuyên đề · 4 đề (220)</button>
     </nav>
@@ -282,7 +289,7 @@ mark.hl { background: #fef08a; color: #0f172a; padding:0 2px; border-radius:2px;
 </header>
 
 <main>
-  <div id="theory-tab-panel" class="hidden">
+  <div id="theory-tab-panel">
     <div class="theory-wrap">
     <div class="theory-subnav">
       <button type="button" class="theory-subtab active" onclick="window.__theorySwitch('theory')">Lý thuyết đầy đủ</button>
@@ -918,7 +925,7 @@ mark.hl { background: #fef08a; color: #0f172a; padding:0 2px; border-radius:2px;
   </div>
   </div>
 
-  <div id="quiz-tab-panel">
+  <div id="quiz-tab-panel" class="hidden">
     <div class="quiz-toolbar">
       <div class="deck-pills" id="deckPills"></div>
       <div class="quiz-actions">
@@ -1137,8 +1144,14 @@ function switchTab(tab) {
     btn.classList.toggle('active', btn.dataset.tab === tab);
   });
   const isTheory = tab === 'theory';
-  document.getElementById('theory-tab-panel').classList.toggle('hidden', !isTheory);
-  document.getElementById('quiz-tab-panel').classList.toggle('hidden', isTheory);
+  const theoryPanel = document.getElementById('theory-tab-panel');
+  const quizPanel = document.getElementById('quiz-tab-panel');
+  theoryPanel.classList.toggle('hidden', !isTheory);
+  quizPanel.classList.toggle('hidden', isTheory);
+  const shownPanel = isTheory ? theoryPanel : quizPanel;
+  shownPanel.style.animation = 'none';
+  shownPanel.offsetHeight;
+  shownPanel.style.animation = '';
   if (!isTheory) {
     renderDeckPills();
     renderQuiz();
@@ -1183,7 +1196,7 @@ document.getElementById('themeBtn').addEventListener('click', () => {
 });
 if (localStorage.getItem('cnxhkh_theme') === 'light') document.body.classList.add('light');
 
-switchTab('chapters');
+switchTab('theory');
 </script>
 
 <script>
